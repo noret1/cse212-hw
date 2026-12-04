@@ -10,8 +10,9 @@ public class TakingTurnsQueueTests
     [TestMethod]
     // Scenario: Create a queue with the following people and turns: Bob (2), Tim (5), Sue (3) and
     // run until the queue is empty
-    // Expected Result: Bob, Tim, Sue, Bob, Tim, Sue, Tim, Sue, Tim, Tim
-    // Defect(s) Found: 
+    // Expected Result: Bob, Tim, Sue, Bob, Tim, Sue, Tim, Sue, Tim, Tim 
+    // Defect(s) Found: None. The original implementation correctly handles
+    // players with a finite number of turns and removes them after their turns end.
     public void TestTakingTurnsQueue_FiniteRepetition()
     {
         var bob = new Person("Bob", 2);
@@ -144,7 +145,7 @@ public class TakingTurnsQueueTests
     // Scenario: Try to get the next person from an empty queue
     // Expected Result: Exception should be thrown with appropriate error message.
     // Defect(s) Found: 
-    
+
     public void TestTakingTurnsQueue_Empty()
     {
         var players = new TakingTurnsQueue();

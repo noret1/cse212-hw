@@ -1,15 +1,14 @@
+using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-
-// TODO Problem 2 - Write and run test cases and fix the code to match requirements.
 
 [TestClass]
 public class PriorityQueueTests
 {
     [TestMethod]
-    // Scenario: 
-    // Expected Result: 
-    // Defect(s) Found: 
-
+    // Scenario: Add Bob (1), Tim (5), and Sue (3).
+    // Expected Result: Tim, Sue, then Bob are dequeued.
+    // Defect(s) Found: The original implementation did not remove
+    // the selected item from the queue.
     public void TestPriorityQueue_1()
     {
         var priorityQueue = new PriorityQueue();
@@ -19,18 +18,15 @@ public class PriorityQueueTests
         priorityQueue.Enqueue("Sue", 3);
 
         Assert.AreEqual("Tim", priorityQueue.Dequeue());
+        Assert.AreEqual("Sue", priorityQueue.Dequeue());
+        Assert.AreEqual("Bob", priorityQueue.Dequeue());
     }
-    // public void TestPriorityQueue_1()
-    // {
-    //     var priorityQueue = new PriorityQueue();
-    //     Assert.Fail("Implement the test case and then remove this.");
-    // }
 
     [TestMethod]
-    // Scenario: 
-    // Expected Result: 
-    // Defect(s) Found: 
-
+    // Scenario: Add Bob, Tim, and Sue with priority 5.
+    // Expected Result: They are dequeued in the order they were added.
+    // Defect(s) Found: The original implementation used >=,
+    // which could reverse the order of equal-priority items.
     public void TestPriorityQueue_2()
     {
         var priorityQueue = new PriorityQueue();
@@ -43,26 +39,36 @@ public class PriorityQueueTests
         Assert.AreEqual("Tim", priorityQueue.Dequeue());
         Assert.AreEqual("Sue", priorityQueue.Dequeue());
     }
-    // public void TestPriorityQueue_2()
-    // {
-    //     var priorityQueue = new PriorityQueue();
-    //     Assert.Fail("Implement the test case and then remove this.");
-    // }
 
-    // Add more test cases as needed below.
+    [TestMethod]
+    // Scenario: Add Bob and dequeue twice.
+    // Expected Result: Bob is returned once, then an exception is thrown.
+    // Defect(s) Found: The original implementation did not remove
+    // the dequeued item.
+    public void TestPriorityQueue_RemovesDequeuedItem()
+    {
+        var priorityQueue = new PriorityQueue();
+        priorityQueue.Enqueue("Bob", 5);
 
+        Assert.AreEqual("Bob", priorityQueue.Dequeue());
+
+        Assert.ThrowsException<InvalidOperationException>(
+            () => priorityQueue.Dequeue());
+    }
+
+    [TestMethod]
+    // Scenario: Dequeue from an empty priority queue.
+    // Expected Result: InvalidOperationException with the message
+    // "The queue is empty."
+    // Defect(s) Found: None. The implementation correctly handles
+    // an empty queue.
     public void TestPriorityQueue_Empty()
     {
         var priorityQueue = new PriorityQueue();
 
-        try
-        {
-            priorityQueue.Dequeue();
-            Assert.Fail("Exception should have been thrown.");
-        }
-        catch (InvalidOperationException ex)
-        {
-            Assert.AreEqual("The queue is empty.", ex.Message);
-        }
+        var exception = Assert.ThrowsException<InvalidOperationException>(
+            () => priorityQueue.Dequeue());
+
+        Assert.AreEqual("The queue is empty.", exception.Message);
     }
 }
